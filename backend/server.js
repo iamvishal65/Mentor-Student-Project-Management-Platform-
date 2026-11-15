@@ -1,8 +1,8 @@
 require("dotenv").config()
 const app=require('./app')
-const connectdb=require('./starterFunction/DB')
-const { default: webSocketConnection } = require("./starterFunction/Socket")
-const adminCheck=require('./starterFunction/adminCheck')
+const connectdb=require('./src/config/DB.config')
+const { default: webSocketConnection } = require("./src/socket/Socket")
+const adminCheck=require('./src/utils/adminCheck')
 const http = require("http");
 
 async function startServer() {
@@ -16,6 +16,7 @@ async function startServer() {
     });
   } catch (err) {
     console.log("error in starting server:", err);
+    process.exit(1);
   }
 }
 

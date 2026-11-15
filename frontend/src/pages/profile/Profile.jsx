@@ -15,7 +15,7 @@ const Profile = () => {
     try {
       console.log(profileData);
       
-      if (profileData.roles.includes("student") || profileData.roles.includes("mentor")) {
+      if (profileData.roles.includes("user") || profileData.roles.includes("mentor")) {
         navigate("/messagePage");
       }
     } catch (error) {

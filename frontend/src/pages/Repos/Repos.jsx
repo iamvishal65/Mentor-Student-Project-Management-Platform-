@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axiosInstance from "../../api/authApi";
+import axiosInstance from "../../lib/axios-api";
 import ReposStructure from "./ReposStructure";
 import { useNavigate } from "react-router-dom";
 

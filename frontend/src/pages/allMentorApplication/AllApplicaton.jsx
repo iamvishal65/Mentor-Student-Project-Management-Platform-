@@ -2,7 +2,7 @@ import React from "react";
 import { useState } from "react";
 import { useEffect } from "react";
 import AllApplicationPageStructure from "./AllApplicationStructure";
-import axiosInstance from "../../api/authApi";
+import axiosInstance from "../../lib/axios-api";
 
 const AllApplicaton = () => {
   const [applications, setApplications] = useState([]);

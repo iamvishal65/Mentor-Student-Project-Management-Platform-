@@ -1,11 +1,15 @@
-import { RecoilRoot } from "recoil"
-import LinkRoutes from "./routes/LinkRoutes"
+import { RecoilRoot } from "recoil";
+import LinkRoutes from "./routes/LinkRoutes";
+import { Toaster } from "./components/ui/sonner";
 
+import AppRoutes from "./route/AppRoutes";
 
 function App() {
-  
   return (
-    <RecoilRoot><LinkRoutes/></RecoilRoot>
-  )
+    <div>
+      <Toaster />
+      <AppRoutes />
+    </div>
+  );
 }
-export default App
+export default App;

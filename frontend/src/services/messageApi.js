@@ -1,4 +1,4 @@
-import axiosInstance from "../api/authApi";
+import axiosInstance from "../lib/axios-api";
 
 export async function getConversation(userId) {
   const { data } = await axiosInstance.get(

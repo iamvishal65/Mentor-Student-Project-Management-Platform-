@@ -1,7 +1,7 @@
 import React from "react";
 import MentorRegisterForm from "./MentorRegisterForm";
 import { useNavigate } from "react-router-dom";
-import axiosInstance from "../../../api/authApi";
+import axiosInstance from "../../../lib/axios-api";
 import { useState } from "react";
 
 const MentorRegister = () => {

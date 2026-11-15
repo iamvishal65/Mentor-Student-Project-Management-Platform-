@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRecoilValue } from "recoil";
 
-import axiosInstance from "../api/authApi";
+import axiosInstance from "../lib/axios-api";
 import useChatSocket from "../customHooks/ChatSocket";
 
 import ChatLayout from "../components/messages/ChatLayout";
@@ -50,7 +50,6 @@ const MessagePage = () => {
         messages: [...(prev.messages || []), savedMessage],
       };
     });
-    console.log("Incoming:", savedMessage);
     setConversations((prev) => {
       let found = false;
 
@@ -175,13 +174,10 @@ const MessagePage = () => {
       const { data } = await axiosInstance.get(
         `/api/user/message/conversation/${conversationId}`,
       );
-
       const conversation = data.conversation;
-
       const otherUser = conversation.participants.find(
         (p) => p._id.toString() !== currentUser._id.toString(),
       );
-
       setSelectedChat({
         conversationId: conversation._id,
         user: otherUser,
@@ -208,9 +204,6 @@ const MessagePage = () => {
       const { data } = await axiosInstance.get(
         "/api/user/message/allConversation",
       );
-
-      console.log("All conversations:", data);
-
       setConversations(data.chats || []);
       if (data.chats?.length > 0) {
         openConversation(data.chats[0].conversationId);

@@ -1,10 +1,14 @@
 import React from "react";
 import MyProjectStructure from "./MyProjectStructure";
 import ProjectCard from "../projectcard/ProjectCard";
-import axiosInstance from "../../../api/authApi";
+import axiosInstance from "../../../lib/axios-api";
 import { useNavigate } from "react-router-dom";
+import { useRecoilValue } from "recoil";
+import { userData } from "../../../recoil/UserData";
+import { HiCurrencyYen } from "react-icons/hi2";
 
 const MyProject = () => {
+  const currentUser = useRecoilValue(userData);
   const navigate = useNavigate();
   async function githubAccess() {
     try {
@@ -16,21 +20,13 @@ const MyProject = () => {
         console.log("Github already connected");
       }
     } catch (error) {
-      if (
-        error.status === 403 ||
-        error.response?.data?.requiresStudentRegistration
-      ) {
-        navigate("/register");
-        return;
-      }
-
       console.log("Github access error:", error);
     }
   }
 
   return (
     <div className="max-w-6xl mx-auto px-4">
-      <MyProjectStructure handleClick={githubAccess} />
+      <MyProjectStructure githubConnected={currentUser.github}handleClick={githubAccess} />
       <ProjectCard path={`/api/project/user/allProject`} allowDelete={true} />
     </div>
   );

@@ -1,18 +1,17 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axiosInstance from "../../api/authApi";
+import axiosInstance from "../../lib/axios-api";
 import { userData } from "../../recoil/UserData";
 import { useRecoilState } from "recoil";
 
 const commonLinks = [
   { label: "Home", path: "/" },
   { label: "All Projects", path: "/allProject" },
-  {label: "My Project", path: "/myProject"}
+  {label: "My Project", path: "/myProject"},
+  { label: "Messages", path: "/messagePage" }
 ];
 
 const roleLinks = {
-  USER: [{ label: "Messages", path: "/messagePage" }],
-  MENTOR: [{ label: "Messages", path: "/messagePage" }],
   ADMIN: [{ label: "All Applications", path: "/allApplication" }],
 };
 
@@ -31,8 +30,6 @@ const Navbar = () => {
 
   const links = [
     ...commonLinks,
-    ...(isUser ? roleLinks.USER : []),
-    ...(isMentor ? roleLinks.MENTOR : []),
     ...(isAdmin ? roleLinks.ADMIN : []),
   ];
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import MentorApplicationStructure from "./MentorApplicationStructure";
-import axiosInstance from "../../../api/authApi"
+import axiosInstance from "../../../lib/axios-api"
 
 export default function MentorApplicationPage() {
   const [application, setApplication] = useState({

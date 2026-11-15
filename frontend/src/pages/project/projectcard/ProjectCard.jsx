@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import ProjectCardStructure from "./ProjectCardStructure";
-import axiosInstance from "../../../api/authApi";
+import axiosInstance from "../../../lib/axios-api";
 
 const ProjectCard = ({ path, allowDelete = false }) => {
   const [loading, setLoading] = useState(true);

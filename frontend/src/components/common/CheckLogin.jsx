@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useSetRecoilState } from "recoil";
-import axiosInstance from "../../api/authApi";
+import axiosInstance from "../../lib/axios-api";
 import { userData } from "../../recoil/UserData";
 
 export default function CheckLogin() {
@@ -25,7 +25,7 @@ export default function CheckLogin() {
 
           setUser({
             ...data.user,
-            roles: data.user.roles || [],
+            roles: data.user.roles,github:data.user.github.connected || [],
           });
         } else {
           setLoggedIn(false);

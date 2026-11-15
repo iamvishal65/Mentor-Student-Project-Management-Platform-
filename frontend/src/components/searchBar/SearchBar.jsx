@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import SearchBarStructure from "./SearchBarStructure";
-import axiosInstance from "../../api/authApi";
+import axiosInstance from "../../lib/axios-api";
 import { useNavigate } from "react-router-dom";
 import { useRecoilState } from "recoil";
 import { userProfileData } from "../../recoil/ProfileData";

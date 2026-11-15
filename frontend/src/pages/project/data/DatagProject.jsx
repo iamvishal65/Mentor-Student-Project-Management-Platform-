@@ -1,6 +1,6 @@
 import React from 'react'
 import DataProjectStructure from './DataProjectStructur'
-import axiosInstance from '../../../api/authApi';
+import axiosInstance from '../../../lib/axios-api';
 import { useNavigate } from 'react-router-dom';
 
 const dataProject = () => {

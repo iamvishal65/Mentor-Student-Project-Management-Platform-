@@ -1,8 +1,7 @@
 import React, { lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
-import Register from "../pages/Auth/Register/Register";
-import Login from "../pages/Auth/Login/Login";
+
 import CheckLogin from "../components/common/CheckLogin";
 import AppLayout from "../components/AppLayout/AppLayout";
 
@@ -44,8 +43,6 @@ const LinkRoutes = () => {
             </Route>
           </Route>
 
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
         </Routes>
       </Suspense>
     </Router>
