@@ -12,7 +12,6 @@ const asyncHandler = require('../middlewares/asyncHandler.middleware.js');
 
 router.post('/user/register',zodValidator(userRegisterSchema),asyncHandler(authController.Register));
 router.post('/user/login',zodValidator(userLoginSchema),asyncHandler(authController.Login));
-router.get('/logincheck',tokenVerification, authController.loginCheck)
 router.post('/user/logout',authController.logout);
 router.post('/mentor/register',tokenVerification,mentorController.newMentor)
 

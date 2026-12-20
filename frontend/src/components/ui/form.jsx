@@ -73,22 +73,30 @@ const FormLabel = forwardRef(({ className, ...props }, ref) => {
 
 FormLabel.displayName = "FormLabel";
 
-const FormControl = forwardRef(({ ...props }, ref) => {
-  const { error, formItemId, formDescriptionId, formMessageId } =
-    useFormField();
+const FormControl = forwardRef(
+  ({ ...props }, ref) => {
+    const {
+      error,
+      formItemId,
+      formDescriptionId,
+      formMessageId,
+    } = useFormField();
 
-  return (
-    <Slot
-      ref={ref}
-      id={formItemId}
-      aria-describedby={
-        !error ? formDescriptionId : `${formDescriptionId} ${formMessageId}`
-      }
-      aria-invalid={!!error}
-      {...props}
-    />
-  );
-});
+    return (
+      <Slot
+        ref={ref}
+        id={formItemId}
+        aria-describedby={
+          !error
+            ? `${formDescriptionId}`
+            : `${formDescriptionId} ${formMessageId}`
+        }
+        aria-invalid={!!error}
+        {...props}
+      />
+    );
+  }
+);
 
 FormControl.displayName = "FormControl";
 

@@ -1,3 +1,5 @@
+const HTTPSTATUS = require("../config/http.config");
+const asyncHandler = require("../middlewares/asyncHandler.middleware");
 const {
   createNewProject,
   allProject,
@@ -7,27 +9,27 @@ const {
 } = require("../services/projectServices");
 const mongoose = require("mongoose");
 
-async function createProject(req, res) {
-  try {
-    const { projectName, description, repoLink, imageLink, deployLink } =
-      req.body;
-    const newProject = await createNewProject(
-      projectName,
-      description,
-      repoLink,
-      imageLink,
-      deployLink,
-      req.token.id,
-    );
-    return res.status(201).json({
-      message: "Project created successfully",
-      project: newProject,
-    });
-  } catch (error) {
-    console.error("error is:" + error);
-    return res.status(500).json({ message: error.message });
-  }
-}
+const CreateProject = asyncHandler ( async (req, res) => {
+  const { projectName, description, repoLink, imageLink, deployLink } =
+    req.body;
+  const userId = req.user._id;
+  const newProject = await createNewProject(
+    projectName,
+    description,
+    repoLink,
+    imageLink,
+    deployLink,
+    userId,
+  );
+  return res.status(HTTPSTATUS.CREATED).json({
+    message: "Project created successfully",
+    project: newProject,
+  });
+});
+
+const updateProject = asyncHandler  (async (req, res) => {
+  const userId = req.user._id;
+});
 async function accessUserAllProject(req, res) {
   try {
     const userId = req.token.id;
@@ -52,8 +54,7 @@ async function accessUserAllProject(req, res) {
       ];
     }
 
-    const projets = await Model
-      .find(filter)
+    const projets = await Model.find(filter)
       .populate({
         path: "lastMessage",
         populate: {
@@ -107,21 +108,16 @@ async function singleProject(req, res) {
     return res.status(500).json({ message: error.message });
   }
 }
-async function deleteProject(req, res) {
-  try {
-    if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
-      return res.status(400).json({ message: "projet id is not correct" });
-    }
-    const deleted = await deleteProjectById(req.token.id, req.params.id);
-    if (!deleted) {
-      return res.status(404).json({ message: error });
-    }
-    res.status(200).json({ message: "project deleted" });
-  } catch (error) {
-    console.error("error is:" + error);
-    return res.status(500).json({ message: error.message });
+const deleteProject = asyncHandler ( async (req, res) => {
+  const projectId = req.params.id;
+  const userId = req.user._id;
+  if (!mongoose.Types.ObjectId.isValid(projectId)) {
+    return res.status(400).json({ message: "projet id is not correct" });
   }
-}
+  await deleteProjectById(userId, projectId);
+
+  res.status(HTTPSTATUS.OK).json({ message: "project deleted successfully" });
+});
 async function everyoneProject(req, res) {
   try {
     const projects = await everyProject();
@@ -141,11 +137,10 @@ async function everyoneProject(req, res) {
   }
 }
 
-
 module.exports = {
   deleteProject,
   singleProject,
   accessUserAllProject,
-  createProject,
+  CreateProject,
   everyoneProject,
 };

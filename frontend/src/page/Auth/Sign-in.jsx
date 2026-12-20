@@ -46,11 +46,11 @@ const SignIn = () => {
 
     mutate(values, {
       onSuccess: () => {
-        console.log("logged in");
+        toast.success("Logged In");
 
         const destination = from
           ? `${from.pathname}${from.search}${from.hash}`
-          : "/";
+          : "/home";
         navigate(destination, { replace: true });
       },
       onError: (error) => {

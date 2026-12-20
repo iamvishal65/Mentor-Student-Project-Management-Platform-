@@ -1,5 +1,5 @@
 import React from "react";
-import Navbar from "../../components/navbar/Navbar";
+import Navbar from "../../components/sidebar/Navbar";
 import { Link } from "react-router-dom";
 import { ImageIcon } from "lucide-react";
 
@@ -93,7 +93,7 @@ const LandingPage = () => {
         <Card className="border-slate-200/70 bg-gradient-to-br from-sky-100 via-violet-100 to-emerald-100 px-6 py-16 shadow-sm md:px-16 md:py-28">
           <div className="flex flex-col items-start gap-8">
             <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-900 sm:text-6xl md:text-7xl lg:text-8xl">
-              Build projects.
+              Build projects &
               <br />
               Learn from mentors.
             </h1>

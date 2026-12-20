@@ -19,9 +19,6 @@ const projectCardSchema = new mongoose.Schema(
     imageUrl: {
       type: String,
     },
-    fieldId:{
-      type:String
-    },
     deployLink: {
       type: String,
       required: false,
@@ -36,17 +33,14 @@ const projectCardSchema = new mongoose.Schema(
     status: {
       type: String,
       enum: [
-        "planning",
         "in_progress",
         "review",
         "revision_required",
         "completed",
       ],
-      default: "planning",
+      default: "in_progress",
     },
-    // viewCount:{
-
-    // },
+    
     // stars:{
 
     // },

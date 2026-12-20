@@ -1,4 +1,4 @@
-const { HTTPSTATUS } = require("../config/http.config");
+const  HTTPSTATUS  = require("../config/http.config");
 const { AppError } = require("../utils/app.error");
 const { ZodError} = require("zod");
 const { ErrorCodeEnum } = require("../enum/error-code.enums");

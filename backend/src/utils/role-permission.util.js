@@ -1,36 +1,48 @@
-const {
-    Roles,
-    Permissions
-} = require("../enums/role.enum");
 
-const RolePermissions = {
-    [Roles.MENTOR]: [
-        Permissions.CREATE_PROJECT,
-        Permissions.EDIT_PROJECT,
-        Permissions.DELETE_PROJECT,
-        Permissions.REVIEW_PROJECT,
-        Permissions.COMMENT,
+import { Roles, Permissions } from "../enums/role.enum";
 
-        Permissions.MESSAGE,
-    ],
+export const RolePermissions = {
+  OWNER: [
+    // Members
+    Permissions.ADD_MEMBER,
+    Permissions.CHANGE_MEMBER_ROLE,
+    Permissions.REMOVE_MEMBER,
 
-    [Roles.ADMIN]: [
-        Permissions.ADD_MENTOR,
-        Permissions.REMOVE_MENTOR,
-        permission.CHANGE_MENTOR_ROLE,
-        Permissions.DELETE_PROJECT,
+    // Projects
+    Permissions.CREATE_PROJECT,
+    Permissions.EDIT_PROJECT,
+    Permissions.DELETE_PROJECT,
+    Permissions.VIEW_PROJECT,
+  ],
 
-        Permissions.VIEW_ONLY,
-    ],
+  
 
-    [Roles.USER]: [
-        Permissions.CREATE_PROJECT,
-        Permissions.EDIT_PROJECT,
-        Permissions.DELETE_PROJECT,
+  MEMBER: [
+    // Projects
+    Permissions.VIEW_PROJECT,
 
-        Permissions.COMMENT,
-        Permissions.MESSAGE,
-    ],
+    // Repositories
+    Permissions.VIEW_REPOSITORY,
+    Permissions.CREATE_REPOSITORY,
+    Permissions.EDIT_REPOSITORY,
+  ],
+
+  REVIEWER: [
+    // Projects
+    Permissions.VIEW_PROJECT,
+    Permissions.DELETE_PROJECT,
+
+    // Reviews
+    Permissions.REVIEW_PROJECT,
+    Permissions.RATE_PROJECT,
+    
+  ],
+
+  VIEWER: [
+    Permissions.VIEW_PROJECT,
+    Permissions.VIEW_REPOSITORY,
+  ],
 };
+
 
 module.exports = RolePermissions;

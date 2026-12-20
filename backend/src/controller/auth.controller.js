@@ -28,8 +28,8 @@ const Login = asyncHandler(async (req, res) => {
 
   res.cookie("token", token, {
     httpOnly: true,
-    secure: isProduction,
-    sameSite: isProduction ? "none" : "lax",
+    secure: false,
+    sameSite: isProduction,
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 
@@ -38,14 +38,6 @@ const Login = asyncHandler(async (req, res) => {
     success: true,
     userId: user._id,
   });
-});
-
-const loginCheck = asyncHandler(async (req, res) => {
-  const userId = req.token.id;
-  const user = await checkLoggedIn(userId);
-  return res
-    .status(HTTPSTATUS.ACCEPTED)
-    .json({ success: true, user, message: "logged in" });
 });
 
 const logout = asyncHandler(async (req, res) => {
@@ -59,4 +51,4 @@ const logout = asyncHandler(async (req, res) => {
   });
 });
 
-module.exports = { Login,Register, loginCheck, logout };
+module.exports = { Login,Register, logout };

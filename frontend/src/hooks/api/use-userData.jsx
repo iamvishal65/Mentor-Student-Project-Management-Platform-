@@ -1,9 +1,11 @@
+import { getCurrentUserData } from "@/lib/api";
 import { useQuery } from "@tanstack/react-query";
 
-export const useUserData = () => {
+
+export const useAuth = () => {
   return useQuery({
-    queryKey: ["currentUser"],
-    queryFn: getUserData,
+    queryKey: ["authUser"],
+    queryFn: getCurrentUserData,
     retry:false
   });
 };

@@ -9,6 +9,7 @@ const github=require('./src/routes/github.routes')
 const profile=require("./src/routes/profileRoute")
 const message=require("./src/routes/message.route");
 const errorHandler = require('./src/middlewares/errorHandler.middleware');
+const user=require('./src/routes/user.routes')
 
 app.use(cors({
     origin:process.env.CLIENT_URL,
@@ -20,7 +21,7 @@ app.use(cookieParser());
 app.use('/api/auth',auth)
 app.use('/api/project',project)
 app.use('/api/auth',github)
-// app.use('/api/auth',mentorApplication)
+app.use('/api/user',user)
 app.use('/api/user',profile)
 app.use('/api/user',message)
 

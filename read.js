@@ -1,215 +1,127 @@
-
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
-
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { EllipsisIcon, Loader, LogOut } from "lucide-react";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarGroupContent,
+  SidebarGroup,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarFooter,
+  SidebarRail,
+  useSidebar,
+} from "@/components/ui/sidebar";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Logo from "@/components/logo";
-import GoogleOauthButton from "@/components/auth/google-oauth-button";
-import { useMutation } from "@tanstack/react-query";
-import { loginMutationFn } from "@/lib/api";
-import { toast } from "@/hooks/use-toast";
-import { Loader } from "lucide-react";
+import LogoutDialog from "./logout-dialog";
+import { WorkspaceSwitcher } from "./workspace-switcher";
+import { NavMain } from "./nav-main";
+import { NavProjects } from "./nav-projects";
+import { Separator } from "../ui/separator";
+import useWorkspaceId from "@/hooks/use-workspace-id";
+import { useAuthContext } from "@/context/auth-provider";
 
-const SignIn = () => {
-  const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const returnUrl = searchParams.get("returnUrl");
+const Asidebar = () => {
+  const { isLoading, user } = useAuthContext();
 
-  const { mutate, isPending } = useMutation({
-    mutationFn: loginMutationFn,
-  });
+  const { open } = useSidebar();
+  const workspaceId = useWorkspaceId();
 
-  const formSchema = z.object({
-    email: z
-      .string()
-      .trim()
-      .min(1, { message: "Email is required" })
-      .email("Invalid email address"),
-    password: z
-      .string()
-      .trim()
-      .min(1, { message: "Password is required" }),
-  });
-
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      email: "",
-      password: "",
-    },
-  });
-
-  const onSubmit = (values) => {
-    if (isPending) return;
-
-    mutate(values, {
-      onSuccess: (data) => {
-        const user = data.user;
-        console.log(user);
-
-        const decodedUrl = returnUrl
-          ? decodeURIComponent(returnUrl)
-          : null;
-
-        navigate(
-          decodedUrl || `/workspace/${user.currentWorkspace}`
-        );
-      },
-      onError: (error) => {
-        toast({
-          title: "Error",
-          description: error.message,
-          variant: "destructive",
-        });
-      },
-    });
-  };
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
-      <div className="flex w-full max-w-sm flex-col gap-6">
-        <Link
-          to="/"
-          className="flex items-center gap-2 self-center font-medium"
-        >
-          <Logo />
-          Team Sync.
-        </Link>
-
-        <div className="flex flex-col gap-6">
-          <Card>
-            <CardHeader className="text-center">
-              <CardTitle className="text-xl">
-                Welcome back
-              </CardTitle>
-              <CardDescription>
-                Login with your Email or Google account
-              </CardDescription>
-            </CardHeader>
-
-            <CardContent>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)}>
-                  <div className="grid gap-6">
-                    <div className="flex flex-col gap-4">
-                      <GoogleOauthButton label="Login" />
-                    </div>
-
-                    <div className="relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t after:border-border">
-                      <span className="relative z-10 bg-background px-2 text-muted-foreground">
-                        Or continue with
-                      </span>
-                    </div>
-
-                    <div className="grid gap-3">
-                      <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                              Email
-                            </FormLabel>
-
-                            <FormControl>
-                              <Input
-                                type="email"
-                                placeholder="m@example.com"
-                                className="!h-[48px]"
-                                {...field}
-                              />
-                            </FormControl>
-
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name="password"
-                        render={({ field }) => (
-                          <FormItem>
-                            <div className="flex items-center">
-                              <FormLabel className="dark:text-[#f1f7feb5] text-sm">
-                                Password
-                              </FormLabel>
-
-                              <a
-                                href="#"
-                                className="ml-auto text-sm underline-offset-4 hover:underline"
-                              >
-                                Forgot your password?
-                              </a>
-                            </div>
-
-                            <FormControl>
-                              <Input
-                                type="password"
-                                className="!h-[48px]"
-                                {...field}
-                              />
-                            </FormControl>
-
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <Button
-                        disabled={isPending}
-                        type="submit"
-                        className="w-full"
-                      >
-                        {isPending && (
-                          <Loader className="animate-spin" />
-                        )}
-                        Login
-                      </Button>
-                    </div>
-
-                    <div className="text-center text-sm">
-                      Don't have an account?{" "}
-                      <Link
-                        to="/sign-up"
-                        className="underline underline-offset-4"
-                      >
-                        Sign up
-                      </Link>
-                    </div>
-                  </div>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-
-          <div className="text-balance text-center text-xs text-muted-foreground [&_a]:underline [&_a]:underline-offset-4 [&_a]:hover:text-primary">
-            By clicking continue, you agree to our{" "}
-            <a href="#">Terms of Service</a> and{" "}
-            <a href="#">Privacy Policy</a>.
+    <>
+      <Sidebar collapsible="icon">
+        <SidebarHeader className="!py-0 dark:bg-background">
+          <div className="flex h-[50px] items-center justify-start w-full px-1">
+            <Logo url={`/workspace/${workspaceId}`} />
+            {open && (
+              <Link
+                to={`/workspace/${workspaceId}`}
+                className="hidden md:flex ml-2 items-center gap-2 self-center font-medium"
+              >
+                ManageMyProject
+              </Link>
+            )}
           </div>
-        </div>
-      </div>
-    </div>
+        </SidebarHeader>
+        <SidebarContent className=" !mt-0 dark:bg-background">
+          <SidebarGroup className="!py-0">
+            <SidebarGroupContent>
+              <WorkspaceSwitcher />
+              <Separator />
+              <NavMain />
+              <Separator />
+              <NavProjects />
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter className="dark:bg-background">
+          <SidebarMenu>
+            <SidebarMenuItem>
+              {isLoading ? (
+                <Loader
+                  size="24px"
+                  className="place-self-center self-center animate-spin"
+                />
+              ) : (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <SidebarMenuButton
+                      size="lg"
+                      className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                    >
+                      <Avatar className="h-8 w-8 rounded-full">
+                        <AvatarImage src={user?.profilePicture || ""} />
+                        <AvatarFallback className="rounded-full border border-gray-500">
+                          {user?.name?.split(" ")?.[0]?.charAt(0)}
+                          {user?.name?.split(" ")?.[1]?.charAt(0)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="grid flex-1 text-left text-sm leading-tight">
+                        <span className="truncate font-semibold">
+                          {user?.name}
+                        </span>
+                        <span className="truncate text-xs">{user?.email}</span>
+                      </div>
+                      <EllipsisIcon className="ml-auto size-4" />
+                    </SidebarMenuButton>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                    side={"bottom"}
+                    align="start"
+                    sideOffset={4}
+                  >
+                    <DropdownMenuGroup></DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => setIsOpen(true)}>
+                      <LogOut />
+                      Log out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+
+      <LogoutDialog isOpen={isOpen} setIsOpen={setIsOpen} />
+    </>
   );
 };
 
-export default SignIn;
+export default Asidebar;
